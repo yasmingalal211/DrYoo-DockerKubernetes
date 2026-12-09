@@ -1,35 +1,51 @@
-# Dr.Yoo Store — Docker & Kubernetes
+## Docker
 
-This repository contains the original static Dr.Yoo website plus Docker and Kubernetes deployment files.
+We use Nginx Alpine as the base image.
 
-## Website files
-- HTML pages, CSS, JavaScript, and local product/logo images.
+Build the Docker image:
 
-## Docker (after installing/running Docker Desktop)
-```bash
 docker build -t dryoo-store .
-docker run --name dryoo-test -d -p 8080:80 dryoo-store
-```
-Open http://localhost:8080
 
-Stop and remove the test container:
-```bash
-docker stop dryoo-test
-docker rm dryoo-test
-```
+Run the container:
+
+docker run -d --name dryoo-test -p 8080:80 dryoo-store
+
+Open:
+
+http://localhost:8080
 
 ## Docker Hub
-Replace YOUR_DOCKERHUB_USERNAME in deployment.yaml with your Docker Hub username. Build/tag/push commands:
-```bash
-docker tag dryoo-store YOUR_DOCKERHUB_USERNAME/dryoo-store:latest
-docker push YOUR_DOCKERHUB_USERNAME/dryoo-store:latest
-```
+
+Image:
+yasmingalal211/dryoo-store:latest
 
 ## Kubernetes
-```bash
+
+The project uses Kubernetes Deployment
+with 3 replicas.
+
+Apply configuration:
+
 kubectl apply -f deployment.yaml
-kubectl get deployments
+
+Check Pods:
+
 kubectl get pods
+
+Check Deployment:
+
+kubectl get deployments
+
+Check Service:
+
 kubectl get services
-```
-The Deployment requests 3 replicas.
+
+## Access the Website
+
+Use Port Forward:
+
+kubectl port-forward service/dryoo-service 8081:80
+
+Open:
+
+http://localhost:8081
